@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Feed{% endblock %}
+{% block content %}
+    <div class="page-header">
+        <h2>Feed</h2>
+        <a class="btn" href="{% url 'post_create' %}">+ New Post</a>
+    </div>
+
+    {% for post in posts %}
+        <div class="card post-card">
+            <div class="avatar">{{ post.user.username|slice:":1"|upper }}</div>
+            <div class="post-body">
+                <span class="username">{{ post.user.first_name|default:post.user.username }} {{ post.user.last_name }}</span>
+                <p>{{ post.text }}</p>
+                <div class="meta">Posted {{ post.created_at|date:"M d, Y, H:i" }}{% if post.updated_at != post.created_at %} &middot; edited {{ post.updated_at|date:"M d, Y, H:i" }}{% endif %}</div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="card empty-state">
+            <p>No posts yet. Be the first to share something!</p>
+            <a class="btn" href="{% url 'post_create' %}">Create a Post</a>
+        </div>
+    {% endfor %}
+{% endblock %}
